@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FamilyLAN - Family File Transfer</title>
+    <meta name="description" content="Secure peer-to-peer file sharing for families across the internet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <span class="logo-icon">📡</span>
+                <h1>FamilyLAN</h1>
+            </div>
+            <div class="connection-status" id="connectionStatus">
+                <span class="status-dot"></span>
+                <span class="status-text">Disconnected</span>
+            </div>
+        </header>
+
+        <!-- Join Room Section -->
+        <section class="join-section" id="joinSection">
+            <div class="glass-card">
+                <h2>Join Your Family Room</h2>
+                <p class="subtitle">Enter your family code to connect with your loved ones</p>
+
+                <form id="joinForm" class="join-form">
+                    <div class="input-group">
+                        <label for="roomCode">Family Code</label>
+                        <input type="text" id="roomCode" placeholder="e.g., garcia-family" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="peerName">Your Name</label>
+                        <input type="text" id="peerName" placeholder="e.g., Dad's Laptop" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <span>Join Room</span>
+                        <span class="btn-icon">→</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Main Transfer Section (hidden until joined) -->
+        <section class="transfer-section hidden" id="transferSection">
+            <!-- Room Info Bar -->
+            <div class="room-info-bar">
+                <div class="room-name">
+                    <span class="room-icon">🏠</span>
+                    <span id="currentRoom">-</span>
+                </div>
+                <button class="btn btn-secondary btn-small" id="leaveBtn">Leave Room</button>
+            </div>
+
+            <div class="transfer-layout">
+                <!-- Peers Panel -->
+                <aside class="peers-panel glass-card">
+                    <h3>
+                        <span class="panel-icon">👥</span>
+                        Family Members
+                    </h3>
+                    <ul class="peers-list" id="peersList">
+                        <li class="peer-item empty">Waiting for family members...</li>
+                    </ul>
+                </aside>
+
+                <!-- File Transfer Area -->
+                <main class="file-area">
+                    <!-- Drop Zone -->
+                    <div class="drop-zone glass-card" id="dropZone">
+                        <div class="drop-zone-content">
+                            <span class="drop-icon">📁</span>
+                            <h3>Drop files here</h3>
+                            <p>or click to select files</p>
+                            <input type="file" id="fileInput" multiple hidden>
+                        </div>
+                        <div class="drop-zone-active">
+                            <span class="drop-icon-active">⬇️</span>
+                            <h3>Release to add files</h3>
+                        </div>
+                    </div>
+
+                    <!-- Selected Files Queue -->
+                    <div class="files-queue glass-card hidden" id="filesQueue">
+                        <div class="queue-header">
+                            <h3>
+                                <span class="panel-icon">📋</span>
+                                Files to Send
+                            </h3>
+                            <button class="btn btn-secondary btn-small" id="clearFilesBtn">Clear All</button>
+                        </div>
+                        <ul class="files-list" id="filesList"></ul>
+                        <div class="send-section">
+                            <div class="send-to">
+                                <label>Send to:</label>
+                                <select id="sendToPeer" class="peer-select">
+                                    <option value="">Select a family member</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-primary" id="sendFilesBtn" disabled>
+                                <span>Send Files</span>
+                                <span class="btn-icon">📤</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Incoming/Outgoing Transfers -->
+                    <div class="transfers-panel glass-card hidden" id="transfersPanel">
+                        <h3>
+                            <span class="panel-icon">🔄</span>
+                            Transfers
+                        </h3>
+                        <ul class="transfers-list" id="transfersList"></ul>
+                    </div>
+                </main>
+            </div>
+        </section>
+
+        <!-- Toast Notifications -->
+        <div class="toast-container" id="toastContainer"></div>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="webrtc.js"></script>
+    <script src="file-transfer.js"></script>
+</body>
+
+</html>
